@@ -1,5 +1,7 @@
 # Badlion Client (1.8.9)
 
+<p align="right"><a href="https://github.com/SirHumza"><img src="https://raw.githubusercontent.com/SirHumza/portfolio/main/avatar-clean.png" width="64" alt="SirHumza’s ink-sketch cat mascot with a gold monocle" /></a><br /><a href="https://github.com/SirHumza"><img src="https://img.shields.io/badge/by-SirHumza-C8A63A?style=flat-square&labelColor=111111" alt="by SirHumza" /></a></p>
+
 This is the old Badlion Client — build 2.0.0-v-beta, the last one that was ever open source — repackaged so you can just drop it into PrismLauncher and play. No Badlion launcher, no client account, none of that.
 
 You get the whole classic HUD lineup: capes, scoreboard, ping, FPS counter, keystrokes, CPS, potion status, coordinates, all of it. OptiFine 1.8.8 rides along in the same jar, so shaders and the FPS boost work out of the box too.
