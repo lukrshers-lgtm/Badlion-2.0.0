@@ -29,7 +29,23 @@ repositories {
 }
 
 dependencies {
-    // Original Badlion systems are being migrated in dependency-safe groups.
+    // Forge supplies Minecraft, LaunchWrapper, LWJGL and the libraries used
+    // by the original 1.8.x client source. Add only genuinely missing libs.
+}
+
+// Compile the original Badlion Java implementation against Forge's mapped
+// Minecraft classes. The standalone repository also contains its own
+// decompiled Minecraft tree and launcher; those must not enter a Forge mod.
+sourceSets {
+    main {
+        java {
+            srcDir '../src/main/java'
+            exclude 'net/minecraft/**'
+            exclude 'optifine/**'
+            exclude 'shadersmod/**'
+            exclude 'Start.java'
+        }
+    }
 }
 
 processResources {
@@ -45,13 +61,10 @@ processResources {
         exclude 'mcmod.info'
     }
 
-    // Package the real Badlion 2.0.0 UI artwork and font atlases from the
-    // original client tree. Keep the original Minecraft resource paths intact
-    // so the ported SlideoutGUI and ModButton classes can resolve them.
+    // Keep original Badlion resource locations unchanged for its GUI,
+    // module icons, textures and custom font atlases.
     from('../src/main/resources') {
-        include 'assets/minecraft/textures/**'
-        include 'assets/minecraft/font/badlion-font-*.png'
-        include 'assets/minecraft/font/badlion-font-*.json'
+        include 'assets/minecraft/**'
     }
 }
 
