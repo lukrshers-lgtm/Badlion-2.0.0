@@ -56,7 +56,7 @@ public class GuiTopBar
 
         if (Wrapper.getInstance().getModProfileManager().getAccountManager().getCachedSkinResources().containsKey(AccountManager.uuidForSession(Minecraft.getMinecraft().getSession())))
         {
-            Minecraft.getMinecraft().getTextureManager().bindTexture((ResourceLocation)Wrapper.getInstance().getModProfileManager().getAccountManager().getCachedSkinResources().get(Minecraft.getMinecraft().getSession().getPlayerUUID()));
+            Minecraft.getMinecraft().getTextureManager().bindTexture((ResourceLocation)Wrapper.getInstance().getModProfileManager().getAccountManager().getCachedSkinResources().get(AccountManager.uuidForSession(Minecraft.getMinecraft().getSession())));
         }
         else
         {
