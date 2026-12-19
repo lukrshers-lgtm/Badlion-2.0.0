@@ -188,7 +188,7 @@ public class ArmorStatus
           GlStateManager.enableBlend();
           GlStateManager.tryBlendFuncSeparate(770, 771, 1, 0);
           RenderHelper.enableGUIStandardItemLighting();
-          float f = item.animationsToGo - this.gameInstance.getTimer().renderPartialTicks;
+          float f = item.animationsToGo - this.gameInstance.timer.renderPartialTicks;
           if (f > 0.0F)
           {
             GlStateManager.pushMatrix();
