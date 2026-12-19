@@ -11,7 +11,7 @@ buildscript {
 
 apply plugin: 'net.minecraftforge.gradle.forge'
 
-version = '2.0.0-forge.1'
+version = '2.0.0-forge.2'
 group = 'net.badlion'
 archivesBaseName = 'badlion-forge-1.8.9'
 
@@ -29,7 +29,7 @@ repositories {
 }
 
 dependencies {
-    // Keep third-party dependencies explicit as individual client systems are ported.
+    // Original Badlion systems are being migrated in dependency-safe groups.
 }
 
 processResources {
@@ -44,12 +44,20 @@ processResources {
     from(sourceSets.main.resources.srcDirs) {
         exclude 'mcmod.info'
     }
+
+    // Package the real Badlion 2.0.0 UI artwork and font atlases from the
+    // original client tree. Keep the original Minecraft resource paths intact
+    // so the ported SlideoutGUI and ModButton classes can resolve them.
+    from('../src/main/resources') {
+        include 'assets/minecraft/textures/**'
+        include 'assets/minecraft/font/badlion-font-*.png'
+        include 'assets/minecraft/font/badlion-font-*.json'
+    }
 }
 
 jar {
     manifest {
         attributes(
-            'FMLCorePluginContainsFMLMod': 'true',
             'Implementation-Title': 'Badlion Forge 1.8.9',
             'Implementation-Version': project.version
         )
