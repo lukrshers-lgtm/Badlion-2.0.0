@@ -8,11 +8,13 @@ import net.minecraft.util.BlockPos;
 import net.minecraftforge.client.event.MouseEvent;
 import net.minecraftforge.client.event.RenderGameOverlayEvent;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
+import net.minecraftforge.common.config.Configuration;
 import org.lwjgl.input.Mouse;
 
 import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.Iterator;
+import java.io.File;
 
 /**
  * Forge-native HUD implementation. Deliberately avoids Badlion's standalone
@@ -25,6 +27,30 @@ public final class HudRenderer {
     public static boolean showKeystrokes = true;
 
     private static final Minecraft MC = Minecraft.getMinecraft();
+    private static Configuration config;
+
+    public static void loadConfig(File file) {
+        config = new Configuration(file);
+        config.load();
+        showFps = config.getBoolean("fps", "hud", true, "Show the FPS counter.");
+        showCoordinates = config.getBoolean("coordinates", "hud", true, "Show player coordinates.");
+        showCps = config.getBoolean("cps", "hud", true, "Show left and right clicks per second.");
+        showKeystrokes = config.getBoolean("keystrokes", "hud", true, "Show keyboard and mouse key presses.");
+        if (config.hasChanged()) {
+            config.save();
+        }
+    }
+
+    public static void saveConfig() {
+        if (config == null) {
+            return;
+        }
+        config.get("hud", "fps", true).set(showFps);
+        config.get("hud", "coordinates", true).set(showCoordinates);
+        config.get("hud", "cps", true).set(showCps);
+        config.get("hud", "keystrokes", true).set(showKeystrokes);
+        config.save();
+    }
     private final Deque<Long> leftClicks = new ArrayDeque<Long>();
     private final Deque<Long> rightClicks = new ArrayDeque<Long>();
 
