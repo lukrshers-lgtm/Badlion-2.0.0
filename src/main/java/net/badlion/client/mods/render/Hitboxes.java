@@ -224,7 +224,7 @@ public class Hitboxes extends Mod
             GlStateManager.disableBlend();
             AxisAlignedBB axisalignedbb = entityIn.getEntityBoundingBox();
             AxisAlignedBB axisalignedbb1 = new AxisAlignedBB(axisalignedbb.minX - entityIn.posX + x, axisalignedbb.minY - entityIn.posY + y, axisalignedbb.minZ - entityIn.posZ + z, axisalignedbb.maxX - entityIn.posX + x, axisalignedbb.maxY - entityIn.posY + y, axisalignedbb.maxZ - entityIn.posZ + z);
-            RenderGlobal.func_181563_a(axisalignedbb1, color.getRed(), color.getGreen(), color.getBlue(), color.getAlpha());
+            RenderGlobal.drawOutlinedBoundingBox(axisalignedbb1, color.getRed(), color.getGreen(), color.getBlue(), color.getAlpha());
             GlStateManager.enableTexture2D();
             GlStateManager.enableLighting();
             GlStateManager.enableCull();
