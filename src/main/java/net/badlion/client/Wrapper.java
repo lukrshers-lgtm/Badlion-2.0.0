@@ -171,9 +171,11 @@ public class Wrapper {
         return this.currentConnection;
     }
 
+    /**
+     * Original standalone Badlion runtime initialization. Keep its launcher,
+     * cape, ping and BAC services available to the standalone client build.
+     */
     public void init() {
-        //TODO Modified
-
         instance = this;
 
         this.legacyAnimations = new LegacyAnimations();
@@ -185,24 +187,63 @@ public class Wrapper {
         try {
             this.badlionFontRenderer = new BadlionFontRenderer();
         } catch (Throwable e1) {
-            // TODO Auto-generated catch block
             e1.printStackTrace();
         }
         this.modProfileManager = new ModProfileManager();
         try {
             this.modProfileManager.loadModProfiles();
         } catch (Throwable e) {
-            // TODO Auto-generated catch block
             e.printStackTrace();
         }
-        // The original capes, BAC transport and regional ping workers are
-        // launcher/runtime services. They rely on the standalone client's
-        // native launcher bridge and are intentionally not started by a Forge
-        // mod. The local profile, fonts, UI and modules do not require them.
+        this.capeManager = new CapeManager();
+        this.loadedSettings = true;
+        this.ctosWorker = new CTOSWorker();
+        this.stocWorker = new STOCWorker();
+        this.colorHandler = new ColorHandler();
+        (new Thread(this.ctosWorker)).start();
+        (new Thread(this.stocWorker)).start();
+        this.na = new PingWorker("na.badlion.net:25565");
+        this.eu = new PingWorker("eu.badlion.net:25565");
+        this.sa = new PingWorker("sa.badlion.net:25565");
+        this.na.setRunOnce(true);
+        this.eu.setRunOnce(true);
+        this.sa.setRunOnce(true);
+        (new Thread(this.na)).start();
+        (new Thread(this.eu)).start();
+        (new Thread(this.sa)).start();
+        this.workers.add(this.na);
+        this.workers.add(this.sa);
+        this.workers.add(this.eu);
+    }
+
+    /**
+     * Forge-specific startup for the original Badlion profile, fonts, textures
+     * and modules. Launcher-native BAC and network workers are not part of a
+     * normal Forge mod runtime and therefore are not started here.
+     */
+    public void initForge() {
+        instance = this;
+
+        this.legacyAnimations = new LegacyAnimations();
+        this.blTextureManager = new BlTextureManager(Minecraft.getMinecraft().getResourceManager());
+        this.gson = (new GsonBuilder()).registerTypeAdapterFactory(new EnumAdapterFactory()).setPrettyPrinting()
+                .enableComplexMapKeySerialization().create();
+        this.gsonNonPretty = (new GsonBuilder()).registerTypeAdapterFactory(new EnumAdapterFactory())
+                .enableComplexMapKeySerialization().create();
+        try {
+            this.badlionFontRenderer = new BadlionFontRenderer();
+        } catch (Throwable error) {
+            LogManager.getLogger().error("Could not load Badlion font renderer.", error);
+        }
+        this.modProfileManager = new ModProfileManager();
+        try {
+            this.modProfileManager.loadModProfiles();
+        } catch (Throwable error) {
+            LogManager.getLogger().error("Could not load Badlion mod profiles.", error);
+        }
         this.loadedSettings = true;
         this.colorHandler = new ColorHandler();
     }
-
 
     public void showBACTabTip() {
         this.tabTipBACTicks += 2;
@@ -234,6 +275,17 @@ public class Wrapper {
 
     public static Wrapper getInstance() {
         return instance;
+    }
+
+    private static void setDebugBoundingBoxCompat(boolean enabled) {
+        try {
+            Object renderManager = Minecraft.getMinecraft().getRenderManager();
+            java.lang.reflect.Field field = renderManager.getClass().getDeclaredField("debugBoundingBox");
+            field.setAccessible(true);
+            field.setBoolean(renderManager, enabled);
+        } catch (Throwable error) {
+            LogManager.getLogger().debug("Unable to update the debug bounding-box flag.", error);
+        }
     }
 
     public boolean checkVerify() {
@@ -427,8 +479,7 @@ public class Wrapper {
             this.currentConnection = null;
         }
 
-        Minecraft.getMinecraft().getRenderManager().setDebugBoundingBox(
-                this.getActiveModProfile().getHitboxes().isEnabled());
+        setDebugBoundingBoxCompat(this.getActiveModProfile().getHitboxes().isEnabled());
 
         if (this.beforeGammaSetting == -1.0F) {
             this.beforeGammaSetting = Minecraft.getMinecraft().gameSettings.saturation;
