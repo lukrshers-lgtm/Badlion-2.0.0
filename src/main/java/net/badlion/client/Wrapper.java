@@ -195,25 +195,12 @@ public class Wrapper {
             // TODO Auto-generated catch block
             e.printStackTrace();
         }
-        this.capeManager = new CapeManager();
+        // The original capes, BAC transport and regional ping workers are
+        // launcher/runtime services. They rely on the standalone client's
+        // native launcher bridge and are intentionally not started by a Forge
+        // mod. The local profile, fonts, UI and modules do not require them.
         this.loadedSettings = true;
-        this.ctosWorker = new CTOSWorker();
-        this.stocWorker = new STOCWorker();
         this.colorHandler = new ColorHandler();
-        (new Thread(this.ctosWorker)).start();
-        (new Thread(this.stocWorker)).start();
-        this.na = new PingWorker("na.badlion.net:25565");
-        this.eu = new PingWorker("eu.badlion.net:25565");
-        this.sa = new PingWorker("sa.badlion.net:25565");
-        this.na.setRunOnce(true);
-        this.eu.setRunOnce(true);
-        this.sa.setRunOnce(true);
-        (new Thread(this.na)).start();
-        (new Thread(this.eu)).start();
-        (new Thread(this.sa)).start();
-        this.workers.add(this.na);
-        this.workers.add(this.sa);
-        this.workers.add(this.eu);
     }
 
 
@@ -440,8 +427,8 @@ public class Wrapper {
             this.currentConnection = null;
         }
 
-        Minecraft.getMinecraft().getRenderManager().debugBoundingBox = this.getActiveModProfile().getHitboxes()
-                .isEnabled();
+        Minecraft.getMinecraft().getRenderManager().setDebugBoundingBox(
+                this.getActiveModProfile().getHitboxes().isEnabled());
 
         if (this.beforeGammaSetting == -1.0F) {
             this.beforeGammaSetting = Minecraft.getMinecraft().gameSettings.saturation;
@@ -511,14 +498,8 @@ public class Wrapper {
             this.connected = true;
         }
 
-        if (Minecraft.getMinecraft().currentScreen != null
-                && Minecraft.getMinecraft().currentScreen instanceof GuiConnecting) {
-            GuiConnecting guiconnecting = (GuiConnecting) Minecraft.getMinecraft().currentScreen;
-
-            if (guiconnecting.getIP() != null && guiconnecting.getPort() != 0 && !guiconnecting.isConnecting()) {
-                guiconnecting.connect(guiconnecting.getIP(), guiconnecting.getPort());
-            }
-        }
+        // Forge owns server connection progression; the standalone client's
+        // patched GuiConnecting accessors are not present in the Forge runtime.
 
         if (!getInstance().wasAntiLauncherSet()) {
             return false;
