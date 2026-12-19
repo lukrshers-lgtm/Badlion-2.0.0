@@ -292,12 +292,21 @@ public class MiniMap extends RenderMod
             }
             else
             {
-                this.textureData[j] = MapColor.mapColorArray[l / 4].func_151643_b(l & 3);
+                this.textureData[j] = shadeMapColor(MapColor.mapColorArray[l / 4].colorValue, l & 3);
             }
 
             ++j;
             ++k;
         }
+    }
+
+    private static int shadeMapColor(int color, int shade)
+    {
+        int multiplier = shade == 2 ? 255 : (shade == 3 ? 135 : 220);
+        int red = (color >> 16 & 255) * multiplier / 255;
+        int green = (color >> 8 & 255) * multiplier / 255;
+        int blue = (color & 255) * multiplier / 255;
+        return -16777216 | red << 16 | green << 8 | blue;
     }
 
     public void clearMinimapChunks()
