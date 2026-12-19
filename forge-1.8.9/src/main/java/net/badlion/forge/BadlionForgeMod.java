@@ -1,7 +1,6 @@
 package net.badlion.forge;
 
 import net.badlion.forge.client.BadlionClient;
-import net.badlion.forge.client.hud.HudRenderer;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
@@ -17,13 +16,12 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 public final class BadlionForgeMod {
     public static final String MOD_ID = "badlionforge";
     public static final String NAME = "Badlion Client (Forge)";
-    public static final String VERSION = "2.0.0-forge.1";
+    public static final String VERSION = "2.0.0-forge.2";
 
     @Mod.EventHandler
     @SideOnly(Side.CLIENT)
     public void preInit(FMLPreInitializationEvent event) {
-        HudRenderer.loadConfig(event.getSuggestedConfigurationFile());
-        event.getModLog().info("Preparing Badlion Forge 1.8.9 adapter.");
+        event.getModLog().info("Preparing original Badlion 2.0.0 systems for Forge 1.8.9.");
     }
 
     @Mod.EventHandler
