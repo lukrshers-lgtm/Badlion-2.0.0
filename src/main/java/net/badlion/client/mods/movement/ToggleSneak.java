@@ -368,9 +368,9 @@ public class ToggleSneak extends RenderMod
                         if (!this.sprinting && Minecraft.getMinecraft().thePlayer.isSprinting())
                         {
                             Minecraft.getMinecraft().thePlayer.setSprinting(false);
-                            keybinding.setPressed(false);
-                            this.gameInstance.gameSettings.keyBindSprint.setPressed(false);
-                            keypress.setPressed(false);
+                            KeyBinding.setKeyBindState(keybinding.getKeyCode(), false);
+                            this.gameInstance.gameSettings.KeyBinding.setKeyBindState(keyBindSprint.getKeyCode(), false);
+                            KeyBinding.setKeyBindState(keypress.getKeyCode(), false);
                             keypress.setCancelled(true);
                         }
                     }
@@ -382,7 +382,7 @@ public class ToggleSneak extends RenderMod
                 }
                 else if (keypress.getKeyID() == keybinding1.getKeyCode() && this.sneaking)
                 {
-                    keypress.setPressed(true);
+                    KeyBinding.setKeyBindState(keypress.getKeyCode(), true);
                     keypress.setCancelled(true);
                 }
             }
@@ -432,7 +432,7 @@ public class ToggleSneak extends RenderMod
 
                 if (this.sprinting)
                 {
-                    keybinding.setPressed(true);
+                    KeyBinding.setKeyBindState(keybinding.getKeyCode(), true);
                 }
 
                 if (this.sneaking && (this.gameInstance.currentScreen == null || this.inventorySneak.booleanValue() && !this.overwriteInvSneak))
@@ -442,7 +442,7 @@ public class ToggleSneak extends RenderMod
                         this.gameInstance.thePlayer.setSneaking(true);
                     }
 
-                    keybinding1.setPressed(true);
+                    KeyBinding.setKeyBindState(keybinding1.getKeyCode(), true);
                 }
 
                 if (this.gameInstance.thePlayer.capabilities.isFlying)
