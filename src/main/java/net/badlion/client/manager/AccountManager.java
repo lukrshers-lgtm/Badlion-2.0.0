@@ -24,6 +24,7 @@ import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.PrintWriter;
+import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -85,7 +86,7 @@ public class AccountManager
         if (!this.sortedUsernames.contains(session.getUsername())) {
             this.sortedUsernames.add(session.getUsername());
         }
-        final UUID uuid = session.getPlayerUUID();
+        final UUID uuid = uuidForSession(session);
 
         if (!this.gameProfileCache.containsKey(uuid))
         {
@@ -101,12 +102,49 @@ public class AccountManager
                         AccountManager.this.cachedSkinResources.put(uuid, location);
                     }
                 }
-            }, false, true);
+            }, false);
         }
 
         Collections.sort(this.sortedUsernames, new Comparator<String>() {
             public int compare(String a, String b) { return a.compareToIgnoreCase(b); }
         });
+    }
+
+    /**
+     * Forge 1.8.9 exposes the active session through getSession(), but does not
+     * expose the standalone client's getPlayerUUID() or setSession() helpers.
+     */
+    public static UUID uuidForSession(Session session)
+    {
+        String id = session == null ? null : session.getPlayerID();
+        if (id == null || id.isEmpty())
+        {
+            String username = session == null ? "unknown" : session.getUsername();
+            return UUID.nameUUIDFromBytes(username.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        }
+
+        String compact = id.replace("-", "");
+        if (compact.length() == 32)
+        {
+            id = compact.substring(0, 8) + "-" + compact.substring(8, 12) + "-"
+                    + compact.substring(12, 16) + "-" + compact.substring(16, 20) + "-"
+                    + compact.substring(20);
+        }
+        return UUID.fromString(id);
+    }
+
+    private static void setSessionCompat(Session session)
+    {
+        try
+        {
+            Field field = Minecraft.class.getDeclaredField("session");
+            field.setAccessible(true);
+            field.set(Minecraft.getMinecraft(), session);
+        }
+        catch (ReflectiveOperationException exception)
+        {
+            throw new IllegalStateException("Could not update the Minecraft session in Forge 1.8.9", exception);
+        }
     }
 
     public Session getSession(String username)
@@ -184,7 +222,7 @@ public class AccountManager
                 Session refreshed = refreshAccount(stored).get(60, TimeUnit.SECONDS);
                 if (refreshed != null) {
                     addSession(refreshed);
-                    Minecraft.getMinecraft().setSession(refreshed);
+                    setSessionCompat(refreshed);
                     saveAccountsToDisk();
                     return true;
                 }
@@ -196,7 +234,7 @@ public class AccountManager
         // Fall back to whatever session is in the map (e.g. the currently-active one).
         Session cached = this.sessionMap.get(username);
         if (cached != null) {
-            Minecraft.getMinecraft().setSession(cached);
+            setSessionCompat(cached);
             return true;
         }
         return false;
