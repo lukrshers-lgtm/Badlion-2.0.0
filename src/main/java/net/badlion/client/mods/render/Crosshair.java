@@ -273,7 +273,7 @@ public class Crosshair extends RenderMod
             }
             else if (this.dynamicAttack.getValue().booleanValue())
             {
-                float f = Minecraft.getMinecraft().thePlayer.getSwingProgress(Minecraft.getMinecraft().timer.renderPartialTicks);
+                float f = Minecraft.getMinecraft().thePlayer.getSwingProgress(net.badlion.client.util.ForgeRenderState.getPartialTicks());
 
                 if (f != 0.0F)
                 {
