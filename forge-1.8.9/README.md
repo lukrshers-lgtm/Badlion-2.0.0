@@ -5,7 +5,7 @@ This directory is an isolated Forge 1.8.9 target. The original standalone client
 ## Requirements
 
 - Java 8
-- The repository's Gradle wrapper (Gradle 4.10.3)
+- The Forge module's dedicated Gradle 2.14.1 wrapper
 - Internet access for the ForgeGradle/Minecraft setup on the first build
 
 ## Build on Windows
@@ -13,8 +13,8 @@ This directory is an isolated Forge 1.8.9 target. The original standalone client
 From the repository root:
 
 ```bat
-gradlew.bat -p forge-1.8.9 setupDecompWorkspace
-gradlew.bat -p forge-1.8.9 build
+gradlew.bat setupDecompWorkspace
+gradlew.bat build
 ```
 
 The resulting mod jar is written to `forge-1.8.9/build/libs/`.
@@ -34,4 +34,4 @@ The HUD uses Forge's overlay and mouse events. It does not depend on the standal
 
 This is an incremental port, not yet a complete recreation of the standalone client. The original standalone client at the repository root remains unchanged. The original GUI framework, profiles, cosmetics, account services, and remaining modules still need to be migrated into Forge-compatible code. Original resources will be added selectively as their consuming UI/features are ported; the standalone Minecraft asset tree and bundled OptiFine jar are not copied wholesale into the Forge mod.
 
-A GitHub Actions build runs on pushes and pull requests to the `forge-1.8.9` branch using Java 8 and Gradle 4.10.3.
+A GitHub Actions build runs on pushes and pull requests to the `forge-1.8.9` branch using Java 8 and Gradle 2.14.1.
