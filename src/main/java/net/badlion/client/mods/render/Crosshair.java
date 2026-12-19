@@ -218,14 +218,14 @@ public class Crosshair extends RenderMod
         int i = aint[0] / 2;
         int j = aint[1] / 2;
 
-        if (!this.isEnabled() && !Minecraft.getMinecraft().gameSettings.thirdPersonView)
+        if (!this.isEnabled() && Minecraft.getMinecraft().gameSettings.thirdPersonView == 0)
         {
             this.displayDefaultCrosshair(i, j);
         }
 
-        if (this.isEnabled() && (Minecraft.getMinecraft().gameSettings.showDebugInfo > 0 && this.visibleThirdPerson.getValue().booleanValue() || Minecraft.getMinecraft().gameSettings.showDebugInfo <= 0 && (!Minecraft.getMinecraft().gameSettings.thirdPersonView || this.visibleHideGui.getValue().booleanValue())))
+        if (this.isEnabled() && (Minecraft.getMinecraft().gameSettings.showDebugInfo && this.visibleThirdPerson.getValue().booleanValue() || !Minecraft.getMinecraft().gameSettings.showDebugInfo && (Minecraft.getMinecraft().gameSettings.thirdPersonView == 0 || this.visibleHideGui.getValue().booleanValue())))
         {
-            if (Minecraft.getMinecraft().gameSettings.thirdPersonView)
+            if (Minecraft.getMinecraft().gameSettings.thirdPersonView != 0)
             {
                 double[] adouble = DisplayUtil.getScreenSizeDouble();
                 GL11.glClear(GL11.GL_DEPTH_BUFFER_BIT);
@@ -273,7 +273,7 @@ public class Crosshair extends RenderMod
             }
             else if (this.dynamicAttack.getValue().booleanValue())
             {
-                float f = Minecraft.getMinecraft().thePlayer.getSwingProgress(Minecraft.getMinecraft().getTimer().renderPartialTicks);
+                float f = Minecraft.getMinecraft().thePlayer.getSwingProgress(Minecraft.getMinecraft().timer.renderPartialTicks);
 
                 if (f != 0.0F)
                 {
