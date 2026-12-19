@@ -29,7 +29,7 @@ jobs:
       - name: Set up Gradle 4.10.3
         uses: gradle/actions/setup-gradle@v3
         with:
-          gradle-version: '4.10.3'
+          gradle-version: '2.14.1'
       - name: Build Forge mod
         working-directory: forge-1.8.9
-        run: gradle build --no-daemon
+        run: ./gradlew build --no-daemon
