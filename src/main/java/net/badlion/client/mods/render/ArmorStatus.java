@@ -188,7 +188,7 @@ public class ArmorStatus
           GlStateManager.enableBlend();
           GlStateManager.tryBlendFuncSeparate(770, 771, 1, 0);
           RenderHelper.enableGUIStandardItemLighting();
-          float f = item.animationsToGo - this.gameInstance.timer.renderPartialTicks;
+          float f = item.animationsToGo - net.badlion.client.util.ForgeRenderState.getPartialTicks();
           if (f > 0.0F)
           {
             GlStateManager.pushMatrix();
