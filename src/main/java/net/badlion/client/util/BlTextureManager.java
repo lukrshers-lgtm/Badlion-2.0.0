@@ -10,7 +10,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.GLAllocation;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.texture.ITextureObject;
-import net.minecraft.client.renderer.texture.MipMapSimpleTexture;
+import net.minecraft.client.renderer.texture.SimpleTexture;
 import net.minecraft.client.renderer.texture.TextureUtil;
 import net.minecraft.client.resources.IResourceManager;
 import net.minecraft.crash.CrashReport;
@@ -41,7 +41,7 @@ public class BlTextureManager
 
         if (itextureobject == null)
         {
-            itextureobject = new MipMapSimpleTexture(resourceLocation);
+            itextureobject = new SimpleTexture(resourceLocation);
             this.loadTextureMipMap(resourceLocation, itextureobject);
         }
 
