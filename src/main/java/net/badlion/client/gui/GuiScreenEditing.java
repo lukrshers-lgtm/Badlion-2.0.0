@@ -153,7 +153,7 @@ public class GuiScreenEditing extends GuiScreen
             this.confirm = false;
         }
 
-        ScaledResolution scaledresolution = new ScaledResolution(Minecraft.getMinecraft(), Minecraft.getMinecraft().displayWidth, Minecraft.getMinecraft().displayHeight);
+        ScaledResolution scaledresolution = new ScaledResolution(Minecraft.getMinecraft());
         int i = scaledresolution.getScaledWidth() / 2 - 70;
         int j = scaledresolution.getScaledHeight() / 2 - 45;
 
@@ -206,9 +206,9 @@ public class GuiScreenEditing extends GuiScreen
     public void initGui()
     {
         ScaledResolution scaledresolution = new ScaledResolution(this.mc);
-        this.buttonList.add(new GuiButton(0, scaledresolution.getScaledWidth() / 2 - 50, scaledresolution.getScaledHeight() - 65, 100, 20, "Back", GuiButton.ButtonType.THICK_LINES));
-        this.buttonList.add(new GuiButton(1, scaledresolution.getScaledWidth() - 105, scaledresolution.getScaledHeight() - 25, 100, 20, "Reset defaults", GuiButton.ButtonType.THICK_LINES));
-        this.buttonList.add(new GuiButton(2, scaledresolution.getScaledWidth() / 2 - 50, scaledresolution.getScaledHeight() - 86, 100, 20, "Help", GuiButton.ButtonType.THICK_LINES));
+        this.buttonList.add(new GuiButton(0, scaledresolution.getScaledWidth() / 2 - 50, scaledresolution.getScaledHeight() - 65, 100, 20, "Back"));
+        this.buttonList.add(new GuiButton(1, scaledresolution.getScaledWidth() - 105, scaledresolution.getScaledHeight() - 25, 100, 20, "Reset defaults"));
+        this.buttonList.add(new GuiButton(2, scaledresolution.getScaledWidth() / 2 - 50, scaledresolution.getScaledHeight() - 86, 100, 20, "Help"));
         this.fontRenderer = new CustomFontRenderer();
     }
 
@@ -223,7 +223,7 @@ public class GuiScreenEditing extends GuiScreen
         {
             if (this.tutorial)
             {
-                ScaledResolution scaledresolution = new ScaledResolution(Minecraft.getMinecraft(), Minecraft.getMinecraft().displayWidth, Minecraft.getMinecraft().displayHeight);
+                ScaledResolution scaledresolution = new ScaledResolution(Minecraft.getMinecraft());
                 int i = scaledresolution.getScaledWidth() / 2 - 70;
                 int j = scaledresolution.getScaledHeight() / 2 - 45;
                 int k = 140;
