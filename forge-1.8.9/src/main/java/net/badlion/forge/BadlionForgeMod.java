@@ -1,6 +1,7 @@
 package net.badlion.forge;
 
 import net.badlion.forge.client.BadlionClient;
+import net.badlion.forge.client.hud.HudRenderer;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
@@ -18,6 +19,7 @@ public final class BadlionForgeMod {
 
     @Mod.EventHandler
     public void preInit(FMLPreInitializationEvent event) {
+        HudRenderer.loadConfig(event.getSuggestedConfigurationFile());
         event.getModLog().info("Preparing Badlion Forge 1.8.9 adapter.");
     }
 
