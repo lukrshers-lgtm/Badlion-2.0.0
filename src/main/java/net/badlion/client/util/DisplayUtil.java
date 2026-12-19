@@ -149,7 +149,7 @@ public class DisplayUtil
     public static int[] getScreenSize()
     {
         int[] aint = new int[2];
-        ScaledResolution scaledresolution = new ScaledResolution(Minecraft.getMinecraft(), Minecraft.getMinecraft().displayWidth, Minecraft.getMinecraft().displayHeight);
+        ScaledResolution scaledresolution = new ScaledResolution(Minecraft.getMinecraft());
         aint[0] = scaledresolution.getScaledWidth();
         aint[1] = scaledresolution.getScaledHeight();
         return aint;
@@ -158,7 +158,7 @@ public class DisplayUtil
     public static double[] getScreenSizeDouble()
     {
         double[] adouble = new double[2];
-        ScaledResolution scaledresolution = new ScaledResolution(Minecraft.getMinecraft(), Minecraft.getMinecraft().displayWidth, Minecraft.getMinecraft().displayHeight);
+        ScaledResolution scaledresolution = new ScaledResolution(Minecraft.getMinecraft());
         adouble[0] = scaledresolution.getScaledWidth_double();
         adouble[1] = scaledresolution.getScaledHeight_double();
         return adouble;
