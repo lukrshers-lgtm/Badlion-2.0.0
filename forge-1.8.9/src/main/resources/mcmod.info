@@ -1,0 +1,15 @@
+[
+  {
+    "modid": "badlionforge",
+    "name": "Badlion Client (Forge)",
+    "description": "Forge 1.8.9 adaptation of the Badlion client project.",
+    "version": "${version}",
+    "mcversion": "${mcversion}",
+    "url": "https://github.com/lukrshers-lgtm/Badlion-2.0.0",
+    "authorList": ["Badlion project contributors"],
+    "credits": "Original project contributors",
+    "logoFile": "",
+    "screenshots": [],
+    "dependencies": []
+  }
+]
