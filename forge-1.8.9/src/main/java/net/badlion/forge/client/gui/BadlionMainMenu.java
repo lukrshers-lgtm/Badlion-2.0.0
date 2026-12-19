@@ -52,18 +52,22 @@ public final class BadlionMainMenu extends GuiScreen {
         switch (button.id) {
             case 0:
                 HudRenderer.showFps = !HudRenderer.showFps;
+                HudRenderer.saveConfig();
                 button.displayString = toggleLabel("FPS", HudRenderer.showFps);
                 break;
             case 1:
                 HudRenderer.showCoordinates = !HudRenderer.showCoordinates;
+                HudRenderer.saveConfig();
                 button.displayString = toggleLabel("Coordinates", HudRenderer.showCoordinates);
                 break;
             case 2:
                 HudRenderer.showCps = !HudRenderer.showCps;
+                HudRenderer.saveConfig();
                 button.displayString = toggleLabel("CPS", HudRenderer.showCps);
                 break;
             case 3:
                 HudRenderer.showKeystrokes = !HudRenderer.showKeystrokes;
+                HudRenderer.saveConfig();
                 button.displayString = toggleLabel("Keystrokes", HudRenderer.showKeystrokes);
                 break;
             case 4:
