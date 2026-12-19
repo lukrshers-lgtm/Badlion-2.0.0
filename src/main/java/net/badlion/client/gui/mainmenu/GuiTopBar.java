@@ -6,7 +6,6 @@ import net.badlion.client.manager.AccountManager;
 import net.badlion.client.util.ColorUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
-import net.minecraft.client.gui.GuiMainMenu;
 import net.minecraft.client.renderer.OpenGlHelper;
 import net.minecraft.util.ResourceLocation;
 import org.lwjgl.opengl.GL11;
@@ -55,7 +54,7 @@ public class GuiTopBar
         Wrapper.getInstance().getBadlionFontRenderer().drawString(width - 10 - 15 - i, topBarHeight - topBarHeight / 2 - 6, Minecraft.getMinecraft().getSession().getUsername(), 12, BadlionFontRenderer.FontType.TITLE, true);
         ResourceLocation resourcelocation = AccountManager.locationStevePng;
 
-        if (Wrapper.getInstance().getModProfileManager().getAccountManager().getCachedSkinResources().containsKey(Minecraft.getMinecraft().getSession().getPlayerUUID()))
+        if (Wrapper.getInstance().getModProfileManager().getAccountManager().getCachedSkinResources().containsKey(AccountManager.uuidForSession(Minecraft.getMinecraft().getSession())))
         {
             Minecraft.getMinecraft().getTextureManager().bindTexture((ResourceLocation)Wrapper.getInstance().getModProfileManager().getAccountManager().getCachedSkinResources().get(Minecraft.getMinecraft().getSession().getPlayerUUID()));
         }
@@ -82,7 +81,7 @@ public class GuiTopBar
         int i1 = 20;
         int j1 = 20;
         GL11.glEnable(GL11.GL_BLEND);
-        Wrapper.getInstance().getBlTextureManager().bindTextureMipmapped(GuiMainMenu.badlionLogo);
+        Wrapper.getInstance().getBlTextureManager().bindTextureMipmapped(new ResourceLocation("textures/gui/badlion-logo-large.png"));
         GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
         Gui.drawModalRectWithCustomSizedTexture(width / 2 - i1 / 2, 3, 0.0F, 0.0F, i1, j1, (float)i1, (float)j1);
         GL11.glDisable(GL11.GL_TEXTURE_2D);
