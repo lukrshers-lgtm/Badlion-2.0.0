@@ -369,8 +369,8 @@ public class ToggleSneak extends RenderMod
                         {
                             Minecraft.getMinecraft().thePlayer.setSprinting(false);
                             KeyBinding.setKeyBindState(keybinding.getKeyCode(), false);
-                            this.gameInstance.gameSettings.KeyBinding.setKeyBindState(keyBindSprint.getKeyCode(), false);
-                            KeyBinding.setKeyBindState(keypress.getKeyCode(), false);
+                            KeyBinding.setKeyBindState(this.gameInstance.gameSettings.keyBindSprint.getKeyCode(), false);
+                            keypress.setPressed(false);
                             keypress.setCancelled(true);
                         }
                     }
@@ -382,7 +382,7 @@ public class ToggleSneak extends RenderMod
                 }
                 else if (keypress.getKeyID() == keybinding1.getKeyCode() && this.sneaking)
                 {
-                    KeyBinding.setKeyBindState(keypress.getKeyCode(), true);
+                    keypress.setPressed(true);
                     keypress.setCancelled(true);
                 }
             }
@@ -676,7 +676,7 @@ public class ToggleSneak extends RenderMod
                 if (this.showWarning && this.forceX == -1 && this.forceY == -1)
                 {
                     Wrapper.getInstance().getActiveModProfile().getSlideoutAccess().getSlideoutInstance().setPage(this.getName());
-                    ScaledResolution scaledresolution1 = new ScaledResolution(this.gameInstance, Minecraft.getMinecraft().displayWidth, Minecraft.getMinecraft().displayHeight);
+                    ScaledResolution scaledresolution1 = new ScaledResolution(this.gameInstance);
                     Wrapper.getInstance().getActiveModProfile().getSlideoutAccess().getSlideoutInstance().slide = 0.0D;
                     this.setZIndex(300);
                     int j2 = scaledresolution1.getScaledWidth() / 2 - 70;
