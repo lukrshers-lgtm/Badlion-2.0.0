@@ -6,6 +6,7 @@ import net.badlion.client.util.ColorUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.GuiButton;
+import net.minecraft.util.ResourceLocation;
 import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.renderer.OpenGlHelper;
 import net.minecraft.client.renderer.Tessellator;
@@ -286,11 +287,11 @@ public class BadlionGuiScreen extends GuiScreen
 
         if (hovered)
         {
-            Minecraft.getMinecraft().getTextureManager().bindTexture(GuiButton.newButtonHover);
+            Minecraft.getMinecraft().getTextureManager().bindTexture(new ResourceLocation("textures/menu/home/hoverstate-button.svg_large.png"));
         }
         else
         {
-            Minecraft.getMinecraft().getTextureManager().bindTexture(GuiButton.newButton);
+            Minecraft.getMinecraft().getTextureManager().bindTexture(new ResourceLocation("textures/menu/home/regular-button.svg_large.png"));
         }
 
         GL11.glEnable(GL11.GL_BLEND);
