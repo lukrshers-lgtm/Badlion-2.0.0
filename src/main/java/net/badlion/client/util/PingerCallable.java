@@ -13,7 +13,7 @@ public class PingerCallable
 
     public PingerCallable(String address)
     {
-        ServerAddress serveraddress = ServerAddress.func_78860_a(address);
+        ServerAddress serveraddress = ServerAddress.fromString(address);
         this.address = new InetSocketAddress(serveraddress.getIP(), serveraddress.getPort());
         this.rawAddress = address;
     }
