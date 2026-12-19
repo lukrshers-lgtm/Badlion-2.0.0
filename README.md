@@ -83,6 +83,13 @@ Prism overlays `badlion.jar` onto vanilla `minecraft.jar` at launch, so both Bad
 - **Crash on launch: `ClassNotFoundException: net.minecraft.launchwrapper.*`** — you ran the thin jar standalone. Use `badlion-all.jar`, or run through a launcher.
 - **Online auth fails** — whatever launches the game has to pass a real `--accessToken`. Prism does this automatically for online accounts; offline accounts skip auth entirely.
 
+## Workflows
+
+- [Forge 1.8.9 build](https://github.com/lukrshers-lgtm/Badlion-2.0.0/actions/workflows/forge-1.8.9.yml)
+- [Forge 1.8.9 release](https://github.com/lukrshers-lgtm/Badlion-2.0.0/actions/workflows/release.yml)
+
+The release workflow can be started manually from the Actions tab. It builds the Forge 1.8.9 mod and uploads the JAR as a workflow artifact; publishing a GitHub Release requires pushing a `v*` tag.
+
 ## Credit
 
 - Original Badlion team — the client is closed source now; this came from a leaked dump of v2.0.0-v-beta.
