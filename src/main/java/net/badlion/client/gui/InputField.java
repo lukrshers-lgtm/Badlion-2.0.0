@@ -5,6 +5,7 @@ import net.badlion.client.gui.slideout.RenderElement;
 import net.badlion.client.util.ColorUtil;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.GuiButton;
+import net.minecraft.util.ResourceLocation;
 import net.minecraft.client.gui.GuiScreen;
 import org.apache.commons.lang3.StringUtils;
 import org.lwjgl.input.Keyboard;
@@ -255,7 +256,7 @@ public class InputField extends RenderElement
     public void render()
     {
         GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
-        Wrapper.getInstance().getBlTextureManager().bindTextureMipmapped(GuiButton.backToGameButton);
+        Wrapper.getInstance().getBlTextureManager().bindTextureMipmapped(new ResourceLocation("textures/menu/esc/back-to-game-button.svg_large.png"));
         int i = this.width;
         int j = this.height;
         Gui.drawModalRectWithCustomSizedTexture(this.x, this.y, (float)i, (float)j, i, j, (float)i, (float)j);
