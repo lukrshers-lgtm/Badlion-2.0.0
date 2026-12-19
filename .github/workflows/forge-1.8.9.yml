@@ -27,3 +27,11 @@ jobs:
       - name: Build Forge mod
         working-directory: forge-1.8.9
         run: bash ./gradlew setupDecompWorkspace build --no-daemon
+
+      - name: Upload Forge mod artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: badlion-forge-1.8.9
+          path: forge-1.8.9/build/libs/*.jar
+          if-no-files-found: error
+          retention-days: 14
