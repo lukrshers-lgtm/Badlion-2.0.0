@@ -36,7 +36,7 @@ public final class BadlionClient {
 
         try {
             Wrapper wrapper = new Wrapper();
-            wrapper.init();
+            wrapper.initForge();
 
             ClientEventBridge bridge = new ClientEventBridge();
             FMLCommonHandler.instance().bus().register(bridge);
