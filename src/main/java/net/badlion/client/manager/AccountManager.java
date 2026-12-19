@@ -289,7 +289,7 @@ public class AccountManager
                 }
                 saveAccountsToDisk();
                 addSession(session);
-                Minecraft.getMinecraft().setSession(session);
+                setSessionCompat(session);
                 LogManager.getLogger().info("Microsoft sign-in complete: " + session.getUsername());
             }
         } catch (Throwable t) {
