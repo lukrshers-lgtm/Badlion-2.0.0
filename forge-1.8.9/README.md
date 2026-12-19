@@ -13,6 +13,7 @@ This directory is an isolated Forge 1.8.9 target. The original standalone client
 From the repository root:
 
 ```bat
+cd forge-1.8.9
 gradlew.bat setupDecompWorkspace
 gradlew.bat build
 ```
