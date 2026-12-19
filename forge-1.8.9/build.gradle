@@ -44,9 +44,10 @@ sourceSets {
             exclude 'optifine/**'
             exclude 'shadersmod/**'
             exclude 'Start.java'
-            // These depend on the standalone client's patched main-menu/launcher runtime.
-            // The Forge port uses the original in-game slideout and module pages.
-            exclude 'net/badlion/client/gui/mainmenu/**'
+            // These two account screens require custom GuiMainMenu APIs from
+            // the standalone client. Keep the original profile panel and top bar.
+            exclude 'net/badlion/client/gui/mainmenu/GuiAccountLogin.java'
+            exclude 'net/badlion/client/gui/mainmenu/GuiAccountList.java'
             exclude 'net/badlion/client/util/ConnectWorker.java'
         }
     }
